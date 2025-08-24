@@ -1,0 +1,182 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* XShare Design System - From Campus to Career
+Brand Colors: Yellow (#FFD633) for "X" and Deep Teal (#0AA3A3) for "Share"
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* XShare Brand Colors */
+    --brand-x: 51 100% 59%; /* #FFD633 - Yellow for "X" */
+    --brand-share: 25 50% 45%; /* #A0522D - Sienna Brown for "Share" */
+    --accent-coral: 16 90% 55%; /* #E67B47 - Warm Orange accent */
+    
+    /* Background & Surfaces */
+    --background: 174 100% 98%; /* Soft gradient start #E6FFFB */
+    --background-gradient: linear-gradient(135deg, hsl(174 100% 98%) 0%, hsl(136 100% 98%) 100%);
+    --surface: 0 0% 100%; /* Pure white for cards */
+    --surface-elevated: 0 0% 100%;
+    
+    /* Text & Content */
+    --foreground: 210 68% 12%; /* #0B1F2D - Deep navy */
+    --text-primary: 210 68% 12%;
+    --text-muted: 215 16% 47%; /* #6B7280 - Muted text */
+    
+    /* Interactive Elements */
+    --primary: 25 50% 45%; /* Brand brown */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 51 100% 95%;
+    --secondary-foreground: 210 68% 12%;
+    
+    /* Form & UI Elements */
+    --border: 215 20% 90%;
+    --input: 0 0% 100%;
+    --ring: 25 50% 45%;
+    --muted: 215 20% 96%;
+    --muted-foreground: 215 16% 47%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--brand-x)), hsl(var(--accent-coral)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--brand-x)) 0%, hsl(var(--accent-coral)) 100%);
+    --gradient-bg: linear-gradient(135deg, hsl(174 100% 98%) 0%, hsl(136 100% 98%) 100%);
+    
+    /* Shadows & Effects */
+    --shadow-soft: 0 4px 20px hsla(25, 50%, 45%, 0.08);
+    --shadow-hover: 0 10px 20px hsla(25, 50%, 45%, 0.12);
+    --shadow-modal: 0 20px 60px hsla(210, 68%, 12%, 0.15);
+    
+    /* Animations */
+    --transition-smooth: all 0.18s ease;
+    --transition-modal: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    --radius: 1rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply text-foreground;
+    background: var(--gradient-bg);
+    font-family: 'Inter', 'Poppins', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  /* XShare Brand Logo Styles */
+  .xshare-logo .logo-x {
+    @apply text-brand-x font-semibold;
+  }
+  
+  .xshare-logo .logo-share {
+    @apply text-brand-share font-semibold;
+  }
+
+  /* Hover Effects (Hobar) */
+  .hobar {
+    @apply transition-all duration-300 ease-out;
+    @apply hover:transform hover:-translate-y-1 hover:scale-[1.02];
+    box-shadow: var(--shadow-soft);
+  }
+  
+  .hobar:hover {
+    box-shadow: var(--shadow-hover);
+  }
+
+  /* Card Styles */
+  .xshare-card {
+    @apply bg-surface rounded-2xl p-6 shadow-soft border border-border/50;
+    @apply hobar;
+  }
+
+  /* Button Variants */
+  .btn-hero {
+    background: var(--gradient-hero);
+    @apply text-white font-semibold px-6 py-3 rounded-xl;
+    @apply hobar;
+  }
+
+  .btn-outline-brown {
+    @apply border-2 border-primary text-primary font-semibold px-6 py-3 rounded-xl;
+    @apply hover:bg-primary hover:text-white transition-all duration-300;
+  }
+
+  /* Form Styles */
+  .form-input {
+    @apply bg-input border border-border rounded-xl px-4 py-3;
+    @apply focus:ring-2 focus:ring-primary focus:border-transparent;
+    @apply transition-all duration-200;
+  }
+
+  /* Modal Animations */
+  .modal-overlay {
+    @apply fixed inset-0 bg-black/50 backdrop-blur-sm z-50;
+    @apply animate-in fade-in duration-300;
+  }
+
+  .modal-content {
+    @apply bg-surface rounded-2xl p-8 max-w-md w-full mx-4;
+    @apply animate-in zoom-in-95 duration-300;
+    box-shadow: var(--shadow-modal);
+  }
+}
